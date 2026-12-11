@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import NativeBanner from '../../components/NativeBanner.astro';
 import { faqSchema } from '../../lib';
 import Sources from '../../components/Sources.astro';
 import Author from '../../components/Author.astro';
@@ -17,6 +18,7 @@ const faq = [
   <div class="wrap prose">
     <h1><span class="grad-text">Hit the Button for teachers</span></h1>
     <div class="answer"><p><strong>A free, no-login fluency game for Reception to Year 6</strong> that works on whiteboards, Chromebooks and tablets. Use it as a starter, for interventions or as homework, and track progress with the end-of-round score and accuracy.</p></div>
+    <NativeBanner />
     <h2>Ideas for the classroom</h2>
     <h3>Whole-class starter (5 minutes)</h3>
     <p>Put a 60-second round on the board and let pupils take turns to tap, or have the class shout answers while one child plays. Change the table each day to match your fluency focus.</p>

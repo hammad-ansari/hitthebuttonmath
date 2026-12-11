@@ -3,6 +3,7 @@ import '@fontsource-variable/fredoka/wght.css';
 import '@fontsource-variable/nunito/wght.css';
 import '../styles/global.css';
 import { SITE, NAV, SOCIALS } from '../site';
+import SocialBar from '../components/SocialBar.astro';
 interface Crumb { name: string; path: string }
 interface Props { title: string; description: string; crumbs?: Crumb[]; schema?: object[]; ogType?: string }
 const { title, description, crumbs = [], schema = [], ogType = 'website' } = Astro.props;
@@ -101,5 +102,6 @@ const here = Astro.url.pathname;
     </nav>
     <p class="wrap small copy">© {new Date().getFullYear()} {SITE.name}</p>
   </footer>
+  <SocialBar />
 </body>
 </html>

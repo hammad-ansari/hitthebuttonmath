@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import { articleSchema, faqSchema, type QA } from '../lib';
 import Faq from '../components/Faq.astro';
 import Author from '../components/Author.astro';
+import NativeBanner from '../components/NativeBanner.astro';
 import { POSTS } from '../posts';
 interface Props { path: string; faq?: QA[] }
 const { path, faq = [] } = Astro.props;
@@ -15,6 +16,8 @@ if (faq.length) schema.push(faqSchema(faq));
   <article class="wrap prose">
     <h1><span class="grad-text">{post.title}</span></h1>
     <Author date={post.date} updated={updated} />
+    <slot name="intro" />
+    <NativeBanner />
     <slot />
     {faq.length > 0 && <Faq items={faq} />}
     <h2>More from the blog</h2>
