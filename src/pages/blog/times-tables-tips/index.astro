@@ -11,6 +11,7 @@ const faq = [
 ];
 ---
 <Post path="/blog/times-tables-tips/" faq={faq}>
+  <Fragment slot="intro">
   <div class="answer"><p><strong>In short:</strong> learn the tables in a sensible order, practise for a few minutes most days, build new facts from ones your child already knows, and ask facts out of order so they're recalled, not counted. Most children in England are expected to know them all by the end of Year 4.</p></div>
 
   <nav class="toc" aria-label="On this page">
@@ -27,6 +28,7 @@ const faq = [
       <li><a href="#anxiety">When it isn't sticking</a></li>
     </ol>
   </nav>
+  </Fragment>
 
   <h2 id="knowing">What "knowing" a times table means</h2>
   <p>A child knows 7 × 8 when the answer arrives in a second or two, without counting up from 7. That's fluency. The Year 4 <a href="/blog/year-4-multiplication-check-practice/">Multiplication Tables Check</a> gives only 6 seconds per question, so working a fact out from scratch usually runs out of time.</p>
