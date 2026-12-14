@@ -96,8 +96,7 @@ const defTime = round || (theme === 'classic' ? '60' : '90');
 .lights{display:flex;gap:6px}.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f7e;box-shadow:0 0 10px #ff5f7e}.lights i:nth-child(2){background:#ffc93c;box-shadow:0 0 10px #ffc93c}.lights i:nth-child(3){background:#3ef0b5;box-shadow:0 0 10px #3ef0b5}
 .best-badge{display:inline-flex;align-items:center;gap:.35rem;background:#00000038;border:1px solid #ffffff30;padding:.35rem .8rem;border-radius:999px;font-weight:800;font-size:.9rem}
 .best-badge svg{width:18px;height:18px;color:#ffd43b}
-fieldset{border:0;padding:0;margin:0;min-width:0;max-width:100%}legend{font:600 1rem var(--head);margin-bottom:.6rem;opacity:.95}
-.console,.g-setup,.modes,.mode,.g-row,.g-opt,.times,.theme-switch{min-width:0;max-width:100%}
+fieldset{border:0;padding:0;margin:0}legend{font:600 1rem var(--head);margin-bottom:.6rem;opacity:.95}
 .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}
 @media(min-width:620px){.modes{grid-template-columns:repeat(3,1fr)}}@media(min-width:980px){.modes{grid-template-columns:repeat(6,1fr)}}
 .mode input,.times input{position:absolute;opacity:0;width:1px;height:1px}
@@ -133,6 +132,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0;max-width:100%}legend{font:600 
 .g-start svg{width:18px;height:18px}
 .console.is-locked .g-setup > fieldset:first-of-type{display:none}
 @media(max-width:799px){
+  .console,.g-setup,.modes,.mode,.g-row,.g-opt,.times,.theme-switch,fieldset{min-width:0;max-width:100%}
   .console{padding:.5rem .6rem .4rem;margin:.1rem 0 .4rem;border-radius:20px;box-shadow:0 6px 0 #29107d}
   .c-top{margin-bottom:.3rem;gap:.4rem}
   .c-top h2{font-size:1.02rem}
