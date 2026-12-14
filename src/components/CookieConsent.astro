@@ -1,0 +1,42 @@
+<div class="cookie-bar" id="cookie-banner" role="region" aria-label="Cookie consent">
+  <p class="cookie-copy">Analytics cookies stay off unless you allow them. There are no ads. <a href="/cookie-policy/">Cookie policy</a></p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-choice" data-consent="rejected">Reject</button>
+    <button type="button" class="cookie-choice" data-consent="accepted">Accept</button>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  var KEY = 'htbm:cookie-consent';
+  var bar = document.getElementById('cookie-banner');
+  if (!bar) return;
+  function hide() {
+    bar.hidden = true;
+    document.documentElement.classList.add('consent-known');
+  }
+  function show() {
+    bar.hidden = false;
+    document.documentElement.classList.remove('consent-known');
+    var first = bar.querySelector('button');
+    if (first) first.focus();
+  }
+  function choose(accepted) {
+    try { localStorage.setItem(KEY, accepted ? 'accepted' : 'rejected'); } catch (e) {}
+    if (typeof gtag === 'function') {
+      gtag('consent', 'update', { analytics_storage: accepted ? 'granted' : 'denied' });
+    }
+    hide();
+  }
+  try { if (localStorage.getItem(KEY)) hide(); } catch (e) {}
+  bar.addEventListener('click', function (e) {
+    var button = e.target.closest('[data-consent]');
+    if (!button) return;
+    choose(button.getAttribute('data-consent') === 'accepted');
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-cookie-settings]')) return;
+    e.preventDefault();
+    show();
+  });
+})();
+</script>
