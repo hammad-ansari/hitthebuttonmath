@@ -8,8 +8,20 @@ export default defineConfig({
   integrations: [sitemap({
     filter: (p) => !p.includes('404'),
     serialize(item) {
-      const updated = ['/times-tables-speed-test/', '/multiplication-square/'];
-      item.lastmod = updated.some((p) => item.url.includes(p)) ? new Date('2026-12-14T12:00:00.000Z') : LASTMOD;
+      const dec15 = new Date('2026-12-15T12:00:00.000Z');
+      const dated = {
+        '/': dec15,
+        '/division-facts/': dec15,
+        '/square-numbers/': dec15,
+        '/multiplication-tables-check/': dec15,
+        '/multiplication-square/': dec15,
+        '/times-tables-speed-test/': dec15,
+        '/blog/times-tables-tips/': dec15,
+        '/blog/year-4-multiplication-check-practice/': dec15,
+        '/teachers/': dec15,
+        '/terms/': dec15,
+      };
+      item.lastmod = dated[new URL(item.url).pathname] || LASTMOD;
       return item;
     },
   })],
