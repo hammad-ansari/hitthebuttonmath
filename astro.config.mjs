@@ -22,5 +22,7 @@ export default defineConfig({
     '/blog/number-bonds-explained/': '/number-bonds/',
     '/football/': '/sports/',
     '/basketball/': '/sports/',
+    '/times-tables-grid/': '/multiplication-square/',
+    '/multiplication-grid/': '/multiplication-square/',
   },
 });

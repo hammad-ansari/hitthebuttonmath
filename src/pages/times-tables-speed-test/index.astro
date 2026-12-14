@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpeedTest from '../../components/SpeedTest.astro';
+import Faq from '../../components/Faq.astro';
+import Author from '../../components/Author.astro';
+import Sources from '../../components/Sources.astro';
+import { appSchema, faqSchema } from '../../lib';
+import { SITE } from '../../site';
+import { SRC } from '../../sources';
+const title = 'Times Tables Speed Test';
+const description = 'A free times tables speed test. Pick one table or mixed 2 to 12, choose a number of questions or a time, and see accuracy and the facts you missed.';
+const h1 = 'Times tables speed test';
+const faq = [
+  { q: 'What does the speed test record?', a: 'Each question is one attempt. The result shows how many you got right, the accuracy, the average seconds you took to answer, and the facts that were wrong. A personal best for that table and length is saved in this browser only.' },
+  { q: 'Is there a pass mark?', a: 'No. This test does not have a pass mark, and neither does the Year 4 Multiplication Tables Check. The official check is 25 questions with 6 seconds each. You can use those figures as a comparison, not as a target we invented.' },
+  { q: 'Can I practise only the ones I missed?', a: 'Yes. After a test, Practise these again asks each wrong fact once more, with no clock. That retry is not saved as a new best.' },
+  { q: 'Does it work on a phone?', a: 'Yes. Tap an answer or type it and press Enter. The buttons for a question are the twelve products in that times table, so 7 × 8 offers 7, 14, 21 and so on up to 84.' },
+];
+---
+<Base title={title} description={description} crumbs={[{ name: 'Speed test', path: '/times-tables-speed-test/' }]} schema={[appSchema(h1, '/times-tables-speed-test/', description), faqSchema(faq)]}>
+  <div class="play-stack">
+    <div class="hero-band play-hero">
+      <div class="play-head wrap">
+        <h1><span class="grad-text">{h1}</span></h1>
+        <p class="fold-lead">Pick a table and a length, then press Start test.</p>
+      </div>
+      <div class="play-intro wrap">
+        <div class="answer"><p><strong>A short multiplication test with a result you can read.</strong> Choose mixed tables or one table from 2 to 12, then 10, 20 or 25 questions, or 30, 60 or 90 seconds. One try per question.</p></div>
+      </div>
+    </div>
+    <div class="play-game wrap">
+      <SpeedTest />
+    </div>
+    <div class="play-rest wrap">
+      <div class="prose">
+        <h2>How to use it</h2>
+        <p>Mixed 2–12 asks any table from 2 to 12, with the other number from 1 to 12. A single table keeps the first number fixed, so a 6 times test is only 6 × something. The answer buttons are always the twelve products of that first number. You can also type and press Enter. Backspace deletes a digit. Escape ends the test early.</p>
+        <p>A question-count test stops after that many answers. A timed test stops when the clock reaches zero. A question still on the screen when time runs out is not marked right or wrong. Each answered question is one attempt: a wrong tap is recorded and the test moves on. It does not wait for the right button, unlike a practice round on the <a href="/times-tables/">times tables page</a>.</p>
+
+        <h2>What the result means</h2>
+        <p>Score is how many answers were right. Accuracy is that number divided by how many questions you answered. Average time is the mean of the seconds from the question appearing to your answer, right or wrong. None of these is a grade.</p>
+        <p>The only official timing we can point to is the Year 4 Multiplication Tables Check in England: 25 multiplication questions, 6 seconds each, and no pass mark. A 25-question test here uses the same count, but the mix of tables is random, not an official paper, and the 6-second limit is not enforced unless you are simply watching your average. For a round that does use a 6-second clock, use the <a href="/multiplication-tables-check/">Year 4 check practice</a>.</p>
+        <p>Your best for the table and length you chose is stored in this browser under a key beginning with <code>htbm:speed:</code>. It stays on the device. Clearing site data deletes it. There is no account.</p>
+
+        <h2>Getting faster without guessing</h2>
+        <ul>
+          <li>If accuracy is low, the average time does not mean much. Go back to one table until most answers are right, then time it.</li>
+          <li>Use the missed list. Practise these again only repeats those facts. Then run the same test another day and compare the score with your own best, not with anyone else's.</li>
+          <li>The turnaround helps. If 4 × 12 is known, 12 × 4 is the same product. Mixed tests ask both orders.</li>
+          <li>Two short tests beat one long one. Stop when answers become guesses.</li>
+        </ul>
+
+        <h2>For parents and teachers</h2>
+        <p>A parent can sit with one table that school is teaching and run 10 questions. The missed list is the thing to take back to the <a href="/times-tables/">chart for that table</a>, not a reason to do the test five more times tonight.</p>
+        <p>A teacher can use a 60-second mixed test as a starter, or 20 questions on a single table with a group. The score is on that device only, so it is not a record you can collect centrally. For the statutory check itself, the school uses the STA service. This page is practice.</p>
+        <p>In England, recall of multiplication facts up to 12 × 12, and the related division facts, is expected by the end of Year 4. Year 2 works on 2, 5 and 10. Year 3 adds 3, 4 and 8. That is the <a href={SRC.nc.u} rel="noopener" target="_blank">national curriculum</a> order, not a rule that a younger child may not try a harder table.</p>
+
+        <Author updated={SITE.updated} />
+        <Faq items={faq} />
+        <Sources keys={['nc','mtcParents']} />
+      </div>
+    </div>
+  </div>
+</Base>

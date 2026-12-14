@@ -1,0 +1,217 @@
+<section class="stest" aria-labelledby="stest-h">
+  <div class="stest-top">
+    <h2 id="stest-h">Times tables speed test</h2>
+    <p class="stest-best" aria-live="polite"></p>
+  </div>
+
+  <div class="stest-setup">
+    <label class="stest-field">Table
+      <select name="stest-table">
+        <option value="mixed" selected>Mixed 2–12</option>
+        {[2,3,4,5,6,7,8,9,10,11,12].map((n) => <option value={String(n)}>{n} times table</option>)}
+      </select>
+    </label>
+    <fieldset class="stest-lengths">
+      <legend>How long</legend>
+      <label><input type="radio" name="stest-len" value="q10" /><span><b>10</b> questions</span></label>
+      <label><input type="radio" name="stest-len" value="q20" checked /><span><b>20</b> questions</span></label>
+      <label><input type="radio" name="stest-len" value="q25" /><span><b>25</b> questions</span></label>
+      <label><input type="radio" name="stest-len" value="t30" /><span><b>30</b> seconds</span></label>
+      <label><input type="radio" name="stest-len" value="t60" /><span><b>60</b> seconds</span></label>
+      <label><input type="radio" name="stest-len" value="t90" /><span><b>90</b> seconds</span></label>
+    </fieldset>
+    <button type="button" class="stest-start">Start test</button>
+  </div>
+
+  <div class="stest-play" hidden>
+    <p class="stest-status" aria-live="polite"></p>
+    <p class="stest-q" aria-live="assertive"></p>
+    <p class="stest-typed">Tap or type the answer</p>
+    <div class="stest-grid" role="group" aria-label="Answer buttons"></div>
+    <button type="button" class="stest-stop">End test</button>
+  </div>
+
+  <div class="stest-end" hidden>
+    <h3>Your result</h3>
+    <ul class="stest-stats"></ul>
+    <div class="stest-missed" hidden></div>
+    <div class="stest-actions">
+      <button type="button" class="stest-again">Practise these again</button>
+      <button type="button" class="stest-new">New test</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  type Fact = { a: number; b: number; text: string; answer: number };
+  const root = document.querySelector('.stest') as HTMLElement | null;
+  if (root) {
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+    const setup = $('.stest-setup'), play = $('.stest-play'), end = $('.stest-end');
+    const grid = $('.stest-grid'), qEl = $('.stest-q'), typedEl = $('.stest-typed'), statusEl = $('.stest-status');
+    const statsEl = $('.stest-stats'), missedEl = $('.stest-missed'), bestEl = $('.stest-best');
+    const tableSel = $<HTMLSelectElement>('[name=stest-table]');
+    const lenVal = () => (root.querySelector('[name=stest-len]:checked') as HTMLInputElement).value;
+    const tables = () => tableSel.value === 'mixed' ? [2,3,4,5,6,7,8,9,10,11,12] : [+tableSel.value];
+    const key = () => `htbm:speed:${tableSel.value}:${lenVal()}`;
+
+    let running = false, locked = false, correct = 0, times: number[] = [], wrong: Fact[] = [], deck: Fact[] | null = null;
+    let left = 0, timer = 0, shownAt = 0, last = '', retry = false, limit = 0, timed = false;
+
+    const readBest = () => { try { return JSON.parse(localStorage.getItem(key()) || 'null'); } catch { return null; } };
+    const showBest = () => {
+      const b = readBest();
+      bestEl.textContent = b ? `Best for this setting: ${b.correct} correct, ${b.avg}s average.` : 'No best for this setting yet.';
+    };
+    const makeQ = (): Fact => {
+      const list = tables();
+      const a = list[Math.floor(Math.random() * list.length)];
+      const b = 1 + Math.floor(Math.random() * 12);
+      return { a, b, text: `${a} × ${b}`, answer: a * b };
+    };
+    const nextFresh = () => { let q: Fact; do { q = makeQ(); } while (q.text === last); return q; };
+    const options = (q: Fact) => Array.from({ length: 12 }, (_, i) => (i + 1) * q.a);
+
+    function showQuestion(q: Fact) {
+      locked = false;
+      last = q.text;
+      qEl.textContent = q.text;
+      typedEl.dataset.n = '';
+      typedEl.textContent = 'Tap or type the answer';
+      grid.innerHTML = '';
+      for (const v of options(q)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = String(v);
+        b.addEventListener('click', () => answer(q, v));
+        grid.appendChild(b);
+      }
+      shownAt = performance.now();
+    }
+    function finish() {
+      if (!running) return;
+      running = false;
+      clearInterval(timer);
+      const answered = times.length;
+      const avg = answered ? Math.round((times.reduce((s, n) => s + n, 0) / answered / 1000) * 10) / 10 : 0;
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+      play.hidden = true;
+      end.hidden = false;
+      statsEl.innerHTML = [
+        ['Score', `${correct} correct out of ${answered} answered`],
+        ['Accuracy', answered ? `${acc}%` : 'No answers yet'],
+        ['Average time', answered ? `${avg} seconds per question` : '—'],
+      ].map(([k, v]) => `<li><b>${k}.</b> ${v}</li>`).join('');
+      const uniq = [...new Map(wrong.map((f) => [f.text, f])).values()];
+      if (uniq.length) {
+        missedEl.hidden = false;
+        missedEl.innerHTML = `<h3>Facts to practise</h3><ul>${uniq.map((f) => `<li>${f.text} = ${f.answer}</li>`).join('')}</ul>`;
+      } else {
+        missedEl.hidden = false;
+        missedEl.innerHTML = '<h3>Facts to practise</h3><p>None wrong in this test.</p>';
+      }
+      ($('.stest-again') as HTMLButtonElement).hidden = uniq.length === 0;
+      if (!retry && answered > 0) {
+        const prev = readBest();
+        const better = !prev || correct > prev.correct || (correct === prev.correct && avg < prev.avg);
+        if (better) {
+          try { localStorage.setItem(key(), JSON.stringify({ correct, avg })); } catch {}
+        }
+      }
+      showBest();
+    }
+    function tick() {
+      statusEl.textContent = timed ? `${left}s left · ${correct} correct` : `Question ${times.length + 1} of ${limit} · ${correct} correct`;
+    }
+    function go(nextDeck: Fact[] | null) {
+      deck = nextDeck;
+      retry = !!nextDeck;
+      correct = 0; times = []; wrong = []; last = '';
+      const len = lenVal();
+      timed = !retry && len.startsWith('t');
+      limit = retry ? (deck as Fact[]).length : timed ? 0 : +len.slice(1);
+      left = timed ? +len.slice(1) : 0;
+      setup.hidden = true; end.hidden = true; play.hidden = false;
+      running = true;
+      clearInterval(timer);
+      if (timed) timer = window.setInterval(() => { left--; tick(); if (left <= 0) finish(); }, 1000);
+      ask();
+    }
+    let current: Fact;
+    function ask() {
+      if (deck) {
+        if (!deck.length) { finish(); return; }
+        current = deck.shift() as Fact;
+      } else if (!timed && times.length >= limit) { finish(); return; }
+      else current = nextFresh();
+      tick();
+      showQuestion(current);
+    }
+    function answer(q: Fact, v: number) {
+      if (!running || locked || q !== current) return;
+      locked = true;
+      times.push(performance.now() - shownAt);
+      if (v === q.answer) correct++;
+      else wrong.push(q);
+      ask();
+    }
+    root.querySelector('.stest-start')!.addEventListener('click', () => go(null));
+    root.querySelector('.stest-stop')!.addEventListener('click', () => { if (running) finish(); });
+    root.querySelector('.stest-new')!.addEventListener('click', () => { end.hidden = true; setup.hidden = false; showBest(); });
+    root.querySelector('.stest-again')!.addEventListener('click', () => {
+      const uniq = [...new Map(wrong.map((f) => [f.text, f])).values()];
+      if (uniq.length) go(uniq.map((f) => ({ ...f })));
+    });
+    root.querySelectorAll('[name=stest-len], select').forEach((el) => el.addEventListener('change', showBest));
+    showBest();
+    document.addEventListener('keydown', (e) => {
+      if (!running) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      const typed = typedEl;
+      let cur = typed.dataset.n || '';
+      if (/^[0-9]$/.test(e.key)) { cur = (cur + e.key).slice(0, 4); typed.dataset.n = cur; typed.textContent = `Your answer: ${cur}`; e.preventDefault(); }
+      else if (e.key === 'Backspace') { cur = cur.slice(0, -1); typed.dataset.n = cur; typed.textContent = cur ? `Your answer: ${cur}` : 'Tap or type the answer'; e.preventDefault(); }
+      else if (e.key === 'Enter' && cur) { e.preventDefault(); typed.dataset.n = ''; answer(current, +cur); }
+      else if (e.key === 'Escape') finish();
+    });
+  }
+</script>
+
+<style>
+  .stest{color:#fff;border-radius:34px;padding:1.1rem;margin:1.4rem 0 2rem;background:radial-gradient(120% 90% at 0% 0%,#8b5cff 0,transparent 55%),linear-gradient(150deg,#5b2ee8,#3a1aa8);box-shadow:0 10px 0 #29107d,0 30px 70px -20px #4b21c9aa;max-width:100%;min-width:0}
+  .stest-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+  .stest-top h2{margin:0;font-size:clamp(1.2rem,3vw,1.5rem);flex:1}
+  .stest-best{margin:0;font-size:.85rem;font-weight:700;opacity:.9}
+  .stest-field{display:flex;flex-direction:column;gap:.25rem;font-weight:700;font-size:.9rem}
+  .stest select{appearance:none;border:2px solid #ffffff40;background:#00000030;color:#fff;border-radius:14px;padding:.5rem .8rem;font:700 1rem var(--body);max-width:100%}
+  .stest select option{color:#1b1446}
+  .stest-lengths{border:0;padding:0;margin:.7rem 0;min-width:0;display:flex;flex-wrap:wrap;gap:.35rem}
+  .stest-lengths legend{width:100%;font:600 .95rem var(--head);margin-bottom:.3rem}
+  .stest-lengths input{position:absolute;width:1px;height:1px;opacity:0}
+  .stest-lengths span{display:inline-flex;flex-direction:column;padding:.4rem .65rem;border-radius:12px;background:#ffffff1c;border:2px solid #ffffff2e;cursor:pointer;font-size:.78rem;font-weight:700}
+  .stest-lengths input:checked+span{background:#fff;color:#1b1446}
+  .stest-lengths input:focus-visible+span{outline:3px solid #ffd43b;outline-offset:2px}
+  .stest-start,.stest-again,.stest-new{border:0;cursor:pointer;background:#ffd43b;color:#1b1446;font:800 1.05rem var(--head);padding:.7rem 1.2rem;border-radius:999px;box-shadow:0 5px 0 #b97800}
+  .stest-new{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+  .stest-q{margin:.4rem 0;font:800 clamp(1.8rem,6vw,2.6rem) var(--head);text-align:center}
+  .stest-status,.stest-typed{margin:.2rem 0;text-align:center;font-weight:700}
+  .stest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.5rem}
+  @media(min-width:620px){.stest-grid{grid-template-columns:repeat(6,1fr)}}
+  .stest-grid button{border:0;border-radius:14px;background:#fff;color:#1b1446;font:800 1rem var(--head);padding:.7rem .2rem;cursor:pointer}
+  .stest-stop{margin-top:.7rem;background:transparent;color:#fff;border:2px solid #ffffff55;border-radius:999px;padding:.45rem .9rem;cursor:pointer}
+  .stest-stats{margin:.4rem 0;padding-left:1.1rem}
+  .stest-missed ul{margin:.3rem 0;padding-left:1.1rem}
+  .stest-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+  @media(max-width:799px){
+    .stest{padding:.55rem .6rem .5rem;margin:.1rem 0 .4rem;border-radius:20px;box-shadow:0 6px 0 #29107d}
+    .stest-top{margin-bottom:.25rem}
+    .stest-top h2{font-size:1.02rem}
+    .stest-best{display:none}
+    .stest-lengths{margin:.35rem 0;gap:.22rem}
+    .stest-lengths legend{margin-bottom:.15rem;font-size:.82rem}
+    .stest-lengths label{flex:1 1 30%;min-width:0}
+    .stest-lengths span{width:100%;padding:.22rem .15rem;text-align:center;align-items:center;box-sizing:border-box}
+    .stest-start{padding:.58rem 1rem;font-size:1rem}
+  }
+</style>
