@@ -7,7 +7,7 @@ import { SITE } from '../../site';
     <h1><span class="grad-text">Terms of use</span></h1>
     <p class="meta">Last updated <time datetime={SITE.updated}>{new Date(SITE.updated + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
 
-    <p>These terms explain how you may use this website. By using the site you agree to them. If you do not agree, please do not use it.</p>
+    <p>These terms explain how you may use <a href="/">this site</a>. By using the site you agree to them. If you do not agree, please do not use it.</p>
 
     <h2>Acceptance of terms</h2>
     <p>Using the games, guides or printables means you accept these terms and our <a href="/privacy/">privacy policy</a>. We may update the terms from time to time; the date above shows when they last changed. Continued use after a change means you accept the updated terms.</p>
@@ -40,5 +40,6 @@ import { SITE } from '../../site';
 
     <h2>Contact</h2>
     <p>Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You can also use our <a href="/contact/">contact page</a>.</p>
+    <p>Related: <a href="/privacy/">privacy policy</a> · <a href="/cookie-policy/">cookie policy</a> · <a href="/disclaimer/">disclaimer</a>.</p>
   </div>
 </Base>
