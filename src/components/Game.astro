@@ -96,7 +96,8 @@ const defTime = round || (theme === 'classic' ? '60' : '90');
 .lights{display:flex;gap:6px}.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f7e;box-shadow:0 0 10px #ff5f7e}.lights i:nth-child(2){background:#ffc93c;box-shadow:0 0 10px #ffc93c}.lights i:nth-child(3){background:#3ef0b5;box-shadow:0 0 10px #3ef0b5}
 .best-badge{display:inline-flex;align-items:center;gap:.35rem;background:#00000038;border:1px solid #ffffff30;padding:.35rem .8rem;border-radius:999px;font-weight:800;font-size:.9rem}
 .best-badge svg{width:18px;height:18px;color:#ffd43b}
-fieldset{border:0;padding:0;margin:0}legend{font:600 1rem var(--head);margin-bottom:.6rem;opacity:.95}
+fieldset{border:0;padding:0;margin:0;min-width:0;max-width:100%}legend{font:600 1rem var(--head);margin-bottom:.6rem;opacity:.95}
+.console,.g-setup,.modes,.mode,.g-row,.g-opt,.times,.theme-switch{min-width:0;max-width:100%}
 .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}
 @media(min-width:620px){.modes{grid-template-columns:repeat(3,1fr)}}@media(min-width:980px){.modes{grid-template-columns:repeat(6,1fr)}}
 .mode input,.times input{position:absolute;opacity:0;width:1px;height:1px}
@@ -149,9 +150,10 @@ fieldset{border:0;padding:0;margin:0}legend{font:600 1rem var(--head);margin-bot
   .g-row{margin:.4rem 0 .2rem;gap:.35rem}
   .g-opt{font-size:.78rem}
   .g-opt select{padding:.32rem .5rem;min-width:0;font-size:.85rem}
-  .times{gap:.22rem;flex-wrap:nowrap;overflow-x:auto}
+  .times{gap:.22rem;flex-wrap:wrap;overflow:visible}
   .times legend{margin-bottom:.2rem}
-  .times label span{padding:.26rem .4rem;border-radius:10px;white-space:nowrap}
+  .times label{flex:1 1 0;min-width:0}
+  .times label span{width:100%;padding:.22rem .15rem;border-radius:10px;white-space:normal;align-items:center;text-align:center;box-sizing:border-box}
   .theme-switch{margin:.2rem 0 .05rem;gap:.25rem}
   .theme-switch legend{margin-bottom:.15rem}
   .theme-switch label span{padding:.22rem .5rem}
@@ -159,6 +161,16 @@ fieldset{border:0;padding:0;margin:0}legend{font:600 1rem var(--head);margin-bot
   .g-mode-note{margin:0 0 .2rem;font-size:.78rem}
   .start-row{margin-top:.1rem;gap:.5rem}
   .g-start{padding:.58rem 1rem;font-size:1rem}
+}
+@media(max-width:360px){
+  .times{flex-wrap:nowrap}
+  .times label span,.times label span b{font-size:.62rem;line-height:1.05}
+  .times label span{padding:.16rem .04rem}
+  .theme-switch{margin:.1rem 0 0}
+  .theme-switch label span{padding:.1rem .28rem;font-size:.66rem}
+  .mode-in{padding:.2rem .06rem .16rem}
+  .m-ico{width:22px;height:22px}
+  .m-name{font-size:.64rem}
 }
 .g-best{margin:0;font-weight:700;opacity:.9}
 .hud{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;margin-bottom:.8rem}
