@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site';
+---
+<Base title="Cookie Policy | Hit the Button Math" description="Cookies and on-device storage used by Hit the Button Math: the consent choice, analytics cookies after you accept, and best-score keys." crumbs={[{ name: 'Cookie policy', path: '/cookie-policy/' }]}>
+  <div class="wrap prose">
+    <h1><span class="grad-text">Cookie policy</span></h1>
+    <p class="meta">Last updated <time datetime="2026-12-14">14 December 2026</time></p>
+
+    <p>This page explains the cookies and similar storage used on <a href="/">Hit the Button Math</a>. There are currently no ads on the site. Questions: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h2>Your cookie choice</h2>
+    <p>Accept and Reject on the cookie banner are stored in the browser's <strong>localStorage</strong>, not in a cookie sent to us. The key is <code>htbm:cookie-consent</code>. The value is <code>accepted</code> or <code>rejected</code>. It stays on your device.</p>
+
+    <h2>Analytics cookies, only after you accept</h2>
+    <p>Each page loads Google Tag Manager, container <code>GTM-TP3MPD5H</code>. The site code does not name a Google Analytics measurement ID. Analytics storage starts denied.</p>
+    <p>If you accept, analytics storage is allowed. Google Analytics 4 may then set these cookies:</p>
+    <ul>
+      <li><code>_ga</code> — used to distinguish browsers.</li>
+      <li><code>_ga_&lt;id&gt;</code> — used to keep session state. The id depends on the Analytics property loaded by Tag Manager.</li>
+    </ul>
+    <p>If you reject, analytics storage stays denied, so those cookies should not be set for analytics. Advertising storage (<code>ad_storage</code>, <code>ad_user_data</code> and <code>ad_personalization</code>) stays denied either way.</p>
+
+    <h2>Best scores on this device</h2>
+    <p>The game saves a best score for each setting in localStorage. These are not cookies, and they are not sent to us. Keys start with <code>htbm:</code>, then the skill, the option and the round type. An example is <code>htbm:tables:mixed:60</code>. The consent key <code>htbm:cookie-consent</code> is separate from the score keys.</p>
+
+    <h2>How to change your choice</h2>
+    <p>Choose <strong>Cookie settings</strong> in the footer. The banner opens again. Accept allows analytics cookies. Reject leaves analytics off. You can also clear this site's data in your browser, which removes the choice and the saved scores. Read more in the <a href="/privacy/">privacy policy</a>.</p>
+
+    <p>Related: <a href="/privacy/">privacy policy</a> · <a href="/terms/">terms of use</a> · <a href="/disclaimer/">disclaimer</a>.</p>
+  </div>
+</Base>
