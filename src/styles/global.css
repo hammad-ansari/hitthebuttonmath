@@ -33,7 +33,7 @@ h3{font-size:1.2rem;margin:1.4rem 0 .4rem;font-weight:600}
 .main-nav ul{list-style:none;margin:0;padding:0}.main-nav a{display:block;padding:.6rem .9rem;text-decoration:none;color:var(--ink);border-radius:12px;font-weight:700}
 .main-nav a:hover{background:color-mix(in srgb,var(--grape) 12%,transparent);color:var(--ink)}
 .main-nav a[aria-current]{background:var(--grape);color:#fff}
-@media(min-width:1180px){.menu-btn{display:none}.main-nav{display:block;position:static;border:0;box-shadow:none;padding:0;background:none}.main-nav ul{display:flex;gap:.15rem}.main-nav a{padding:.42rem .6rem;font-size:.92rem;border-radius:999px;white-space:nowrap}}
+@media(min-width:1180px){.menu-btn{display:none}.main-nav{display:block;position:static;border:0;box-shadow:none;padding:0;background:none}.main-nav ul{display:flex;gap:.05rem;flex-wrap:wrap;justify-content:flex-end}.main-nav a{padding:.38rem .48rem;font-size:.82rem;border-radius:999px;white-space:nowrap}}
 
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem;padding:0;margin:0 0 .4rem;font-size:.9rem;font-weight:700;color:var(--muted)}
 .crumbs a{color:inherit}.crumbs li+li::before{content:"›";margin-right:.35rem;opacity:.6}
@@ -208,6 +208,33 @@ article.prose h1{margin-top:1rem}
 }
 
 .crumbs{padding-top:1.1rem}
+
+.play-stack{display:flex;flex-direction:column}
+.play-head{order:1}
+.play-game{order:2}
+.play-intro{order:3}
+.play-rest{order:4}
+.fold-lead{margin:.15rem 0 .35rem;font-weight:700;max-width:62ch}
+@media(min-width:800px){
+  .play-head{order:1}
+  .play-intro{order:2}
+  .play-game{order:3}
+  .play-rest{order:4}
+  .fold-lead{display:none}
+}
+@media(max-width:799px){
+  .play-hero{display:contents}
+  .play-head{padding-top:.15rem}
+  .play-head .eyebrow{display:none}
+  .play-head h1{font-size:1.35rem;line-height:1.08;margin:.05rem 0 .2rem}
+  .fold-lead{font-size:.9rem;margin:0 0 .15rem}
+  .play-intro{margin-top:.4rem}
+  .crumbs{padding-top:.2rem}
+  .crumbs ol{margin-bottom:0}
+  .bar{min-height:52px}
+  .main-nav{top:56px}
+  .game-disclaimer{margin:.25rem 0 .8rem}
+}
 
 :root{--cookie-h:5.5rem}
 @media(max-width:720px){:root{--cookie-h:calc(9.25rem + env(safe-area-inset-bottom))}}

@@ -1,0 +1,66 @@
+---
+import SkillPage from '../../components/SkillPage.astro';
+import Sources from '../../components/Sources.astro';
+import { SRC } from '../../sources';
+const divisors = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const quotients = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const faq = [
+  { q: 'What is a division fact?', a: 'A division fact is a multiplication fact read the other way. If 6 × 7 = 42, then 42 ÷ 6 = 7 and 42 ÷ 7 = 6. Those four linked facts are a fact family.' },
+  { q: 'When do children learn them?', a: 'In England, the national curriculum expects children to recall multiplication and division facts up to 12 × 12 by the end of Year 4. Division for a table usually follows once the multiplication is fairly secure.' },
+  { q: 'Does this game use remainders?', a: 'No. Every question is exact, such as 56 ÷ 8. The answer is always a whole number from 1 to 12. Remainders come later and use the same facts: 38 ÷ 6 is 6 remainder 2 because 6 × 6 = 36.' },
+  { q: 'What does Practice mode do?', a: 'Practice has no timer. A wrong tap shows the correct answer, then the next question. Timed rounds stay on the question until the answer is right. Accuracy is shown either way.' },
+];
+---
+<SkillPage title="Division Facts: Practise Tables 2 to 12"
+  description="Practise division facts for the 2 to 12 times tables. See how each fact links to multiplication, with a full chart and tips."
+  h1="Division facts" path="/division-facts/" crumb="Division facts" mode="division" option="mixed" lockMode={true}
+  lead="Division for tables 2 to 12. Press Start."
+  answer="<strong>Division facts are times tables read backwards.</strong> If you know 8 × 7 = 56, you also know 56 ÷ 8 = 7. The chart below lists every exact fact this game uses."
+  gameHeading="Practise division" faq={faq}>
+
+  <h2>What a division fact is</h2>
+  <p>Multiplication builds the total. Division splits it back. 8 × 7 means eight groups of seven, which is 56. Dividing 56 by 8 asks how many sevens fit into 56. The answer is 7. Same three numbers, different question.</p>
+  <p>Teachers often say "fact family" for the set that belongs together. For 8, 7 and 56 the family is:</p>
+  <ul>
+    <li>8 × 7 = 56</li>
+    <li>7 × 8 = 56</li>
+    <li>56 ÷ 8 = 7</li>
+    <li>56 ÷ 7 = 8</li>
+  </ul>
+  <p>Children do not need a new set of 144 facts. Once a multiplication fact is known, the two divisions come with it. The <a href="/times-tables/">times tables page</a> has a chart and a memory trick for each table. This page is the reverse.</p>
+
+  <h2>Where this sits in school</h2>
+  <p>The <a href={SRC.nc.u} rel="noopener" target="_blank">national curriculum in England</a> expects recall of multiplication and division facts for the tables up to 12 × 12 by the end of Year 4. Year 2 starts with the 2, 5 and 10 tables, including the division facts. Year 3 adds 3, 4 and 8. The <a href={SRC.guidance.u} rel="noopener" target="_blank">ready-to-progress guidance</a> treats those facts as something pupils need to retrieve, not work out from scratch each time, because later written methods lean on them.</p>
+  <p>The Year 4 <a href="/multiplication-tables-check/">Multiplication Tables Check</a> itself tests multiplication only, not division. Division still matters: it is how children use the same facts in sharing and grouping problems.</p>
+
+  <h2>Every exact fact from 2 to 12</h2>
+  <p>Each row is one table. The question is always "dividend ÷ divisor", and the answer is a whole number from 1 to 12. That is exactly what the game asks. Nothing here has a remainder.</p>
+  {divisors.map((n) => (
+    <section class="table-sec" id={`divide-by-${n}`}>
+      <h3>Divide by {n}</h3>
+      <ol class="facts">{quotients.map((k) => <li><span class="q">{n * k} ÷ {n}</span><span class="a">{k}</span></li>)}</ol>
+    </section>
+  ))}
+
+  <h2>Ways to find an answer</h2>
+  <ul>
+    <li><strong>Say the times table in your head.</strong> For 56 ÷ 8, ask "8 times what makes 56?" If 8 × 7 = 56 is known, you are done.</li>
+    <li><strong>Secure 2, 5 and 10 first.</strong> Halving is ÷ 2. Counting in fives or tens makes those divisions obvious. The <a href="/doubles/#halves">halves game</a> is the ÷ 2 family on its own.</li>
+    <li><strong>Use a fact you already trust.</strong> 72 ÷ 8 feels large until you remember 8 × 9 = 72, or halve 72 ÷ 8 into 36 ÷ 4.</li>
+    <li><strong>Keep the turnaround.</strong> 84 ÷ 12 and 84 ÷ 7 are the same family as 12 × 7. If one way sticks, write the other three down.</li>
+  </ul>
+
+  <h2>Common mistakes</h2>
+  <ul class="mistakes">
+    <li><strong>Mixing the two divisions.</strong> 56 ÷ 8 = 7, but 56 ÷ 7 = 8. The numbers swap. Children who only chant "eight sevens are fifty-six" sometimes grab the wrong one.</li>
+    <li><strong>Guessing a nearby table.</strong> 54 ÷ 6 = 9 and 48 ÷ 6 = 8. 54 ÷ 9 and 48 ÷ 8 are the partners, and they get muddled when the facts are only half known.</li>
+    <li><strong>Starting from zero every time.</strong> Counting up "6, 12, 18…" for 42 ÷ 6 means the fact is not recalled yet. Go back to the multiplication for that table.</li>
+    <li><strong>Expecting a remainder.</strong> This game never asks 50 ÷ 8. If a child says "6 remainder 2", the thinking is sound, but the button they need here is a whole-number answer from the chart above.</li>
+  </ul>
+
+  <h2>How to use the game</h2>
+  <p>The panel above is locked to division. Pick one table or Mixed 2–12, then a round type. Practice is untimed and shows the right answer after a miss. 90, 60 and 30 seconds stay on the question until it is correct, and a wrong tap lowers the accuracy. The buttons are always 1 to 12, because that is the range of quotients.</p>
+  <p>A useful order: one table in Practice until most answers are instant, then the same table for 90 seconds, then Mixed. Two short rounds beat one long one. If accuracy drops, go back to the matching times table on the <a href="/times-tables/">tables page</a>.</p>
+
+  <Sources keys={['nc','guidance']} />
+</SkillPage>

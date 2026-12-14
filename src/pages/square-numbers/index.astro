@@ -1,0 +1,65 @@
+---
+import SkillPage from '../../components/SkillPage.astro';
+import Sources from '../../components/Sources.astro';
+import { SRC } from '../../sources';
+const ns = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const squares = ns.map((n) => ({ n, sq: n * n, step: n * n - (n - 1) * (n - 1) }));
+const faq = [
+  { q: 'What is a square number?', a: 'A square number is a number multiplied by itself. 4² means 4 × 4, which is 16. The same 16 counters can be arranged in a square with four rows of four.' },
+  { q: 'Which squares does the game use?', a: 'Only 1² to 12²: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121 and 144. The buttons are those twelve answers.' },
+  { q: 'When are square numbers taught?', a: 'In the national curriculum for England they are in the Year 5 programme of study, along with the small 2 notation. Pupils are also expected to recognise cube numbers in Year 5. This page covers squares only.' },
+  { q: 'Why are the gaps odd numbers?', a: 'The next square after n² is (n + 1)², which is n² + 2n + 1. The extra bit is the odd number 2n + 1. From 0 you add 1 to make 1, then 3 to make 4, then 5 to make 9, and so on.' },
+];
+---
+<SkillPage title="Square Numbers: Practise 1 to 144"
+  description="Square numbers from 1² to 12², what a square looks like, the odd-number pattern, and where they sit in Year 5."
+  h1="Square numbers" path="/square-numbers/" crumb="Square numbers" mode="squares" lockMode={true}
+  lead="Squares from 1² to 12². Press Start to practise."
+  answer="<strong>A square number is a number multiplied by itself.</strong> 7² means 7 × 7, which is 49. The game asks for 1² up to 12²."
+  gameHeading="Practise square numbers" faq={faq}>
+
+  <h2>What a square number is</h2>
+  <p>The small 2 is a label, not a separate sum. 5² is read "five squared" and it means 5 × 5. It does not mean 5 × 2. The name comes from the shape: 16 counters make a square if you set them out as four rows of four.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 200 200" role="img" aria-labelledby="sq-title sq-desc">
+      <title id="sq-title">Four by four square</title>
+      <desc id="sq-desc">Sixteen dots in four rows of four, so 4 squared equals 16.</desc>
+      {ns.slice(0, 4).flatMap((row) => ns.slice(0, 4).map((col) => (
+        <circle cx={28 + (col - 1) * 48} cy={28 + (row - 1) * 48} r="12" fill="#6d3df5" />
+      )))}
+    </svg>
+    <figcaption>4 rows of 4 dots. 4 × 4 = 16, so 4² = 16.</figcaption>
+  </figure>
+  <p>The same idea works for any whole number. 1² is one row of one. 12² is twelve rows of twelve, which is 144. You do not have to draw the square once the multiplication is known. The picture is there so the notation means something.</p>
+
+  <h2>The squares from 1 to 12</h2>
+  <p>These twelve are the ones this game uses. The buttons on screen are this list, in order, so a child can learn where each answer sits.</p>
+  <ol class="facts">{squares.map(({ n, sq }) => <li><span class="q">{n}²</span><span class="a">{sq}</span></li>)}</ol>
+  <table>
+    <thead><tr><th scope="col">Square</th><th scope="col">Calculation</th><th scope="col">Value</th><th scope="col">Added from the one before</th></tr></thead>
+    <tbody>
+      {squares.map(({ n, sq, step }) => <tr><td>{n}²</td><td>{n} × {n}</td><td>{sq}</td><td>+{step}</td></tr>)}
+    </tbody>
+  </table>
+
+  <h2>The odd-number pattern</h2>
+  <p>The column on the right is the odd numbers in order: 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23. That is not a coincidence. The square after n² is (n + 1)² = n² + 2n + 1, so you always add the next odd number.</p>
+  <p>It is a checking trick, not a substitute for knowing the facts. Forgotten 8²? 7² is 49, and the step up to 8² is 15, so 49 + 15 = 64. Forgotten 12²? 11² is 121, and the step is 23, so 121 + 23 = 144. If the previous square is also forgotten, go back to the multiplication.</p>
+
+  <h2>Where they appear in school</h2>
+  <p>In the <a href={SRC.nc.u} rel="noopener" target="_blank">national curriculum in England</a>, square numbers and the notation for squared (²) are in the Year 5 programme of study, alongside cube numbers. Pupils use them when they meet square roots later, and when they reason about area: a square of side 6 has area 6 × 6.</p>
+  <p>They rest on the times tables. 9² is the 9 times table. 7² is the awkward one children already meet as 7 × 7. If those multiplications are shaky, practise them on the <a href="/times-tables/">times tables page</a> before racing the squares.</p>
+
+  <h2>Tips</h2>
+  <ul>
+    <li><strong>Learn the list in order once, then out of order.</strong> Chanting 1, 4, 9, 16… is not the same as hearing "8²" and saying 64.</li>
+    <li><strong>The ones that slip.</strong> 1², 2², 5², 10² and 11² are usually easy (1, 4, 25, 100, 121). 7² = 49, 8² = 64 and 12² = 144 need the most repeats.</li>
+    <li><strong>11² has a pattern.</strong> 11 × 11 = 121. It is not 11 × 2.</li>
+    <li><strong>Do not confuse square and double.</strong> Double 6 is 12. 6² is 36. The <a href="/doubles/">doubles game</a> is a different skill.</li>
+  </ul>
+
+  <h2>How to use the game</h2>
+  <p>The panel above asks only for square numbers. A question looks like 7². The twelve buttons are 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121 and 144. Practice is untimed and shows the answer after a miss. A timed round stays on the question until it is right. There is no MTC-style round for squares: the Year 4 check does not test them.</p>
+
+  <Sources keys={['nc']} />
+</SkillPage>

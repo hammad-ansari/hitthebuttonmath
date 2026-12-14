@@ -15,8 +15,8 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
   redirects: {
     ...tables,
-    '/division/': '/times-tables/#division',
-    '/square-numbers/': '/times-tables/#square-numbers',
+    '/division/': '/division-facts/',
+    '/squares/': '/square-numbers/',
     '/halves/': '/doubles/#halves',
     '/how-to-play/': '/#how-to-play',
     '/blog/number-bonds-explained/': '/number-bonds/',
