@@ -5,9 +5,8 @@ import Faq from '../../components/Faq.astro';
 import Author from '../../components/Author.astro';
 import Sources from '../../components/Sources.astro';
 import { appSchema, faqSchema } from '../../lib';
-import { SITE } from '../../site';
 import { SRC } from '../../sources';
-const title = 'Multiplication Square: 12 by 12 Grid';
+const title = 'Multiplication Square | Hit the Button Math';
 const description = 'An interactive multiplication square from 1 to 12. Highlight a times table, the square numbers, or hide the products, and print a filled or blank grid.';
 const h1 = 'Multiplication square';
 const faq = [
@@ -58,7 +57,7 @@ const faq = [
         <p>The <a href={SRC.nc.u} rel="noopener" target="_blank">national curriculum</a> builds the tables up rather than starting at 12. By the end of Year 2, children work with the 2, 5 and 10 tables. Year 3 adds 3, 4 and 8. By the end of Year 4 they are expected to recall multiplication and division facts up to 12 × 12. A full 12 by 12 square is a Year 4 chart. A younger child can ignore the later rows and still use the grid.</p>
         <p>The Year 4 Multiplication Tables Check uses questions up to 12 × 12. It is 25 questions with 6 seconds each, and it has no pass mark. This square is for seeing the facts, not for sitting that check. Timed practice is on the <a href="/multiplication-tables-check/">check practice page</a> and the <a href="/times-tables-speed-test/">speed test</a>.</p>
 
-        <Author updated={SITE.updated} />
+        <Author updated="2026-12-14" />
         <Faq items={faq} />
         <Sources keys={['nc','mtcParents']} />
       </div>

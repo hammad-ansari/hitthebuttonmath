@@ -5,9 +5,8 @@ import Faq from '../../components/Faq.astro';
 import Author from '../../components/Author.astro';
 import Sources from '../../components/Sources.astro';
 import { appSchema, faqSchema } from '../../lib';
-import { SITE } from '../../site';
 import { SRC } from '../../sources';
-const title = 'Times Tables Speed Test';
+const title = 'Times Tables Speed Test | Hit the Button Math';
 const description = 'A free times tables speed test. Pick one table or mixed 2 to 12, choose a number of questions or a time, and see accuracy and the facts you missed.';
 const h1 = 'Times tables speed test';
 const faq = [
@@ -55,7 +54,7 @@ const faq = [
         <p>A teacher can use a 60-second mixed test as a starter, or 20 questions on a single table with a group. The score is on that device only, so it is not a record you can collect centrally. For the statutory check itself, the school uses the STA service. This page is practice.</p>
         <p>In England, recall of multiplication facts up to 12 × 12, and the related division facts, is expected by the end of Year 4. Year 2 works on 2, 5 and 10. Year 3 adds 3, 4 and 8. That is the <a href={SRC.nc.u} rel="noopener" target="_blank">national curriculum</a> order, not a rule that a younger child may not try a harder table.</p>
 
-        <Author updated={SITE.updated} />
+        <Author updated="2026-12-14" />
         <Faq items={faq} />
         <Sources keys={['nc','mtcParents']} />
       </div>

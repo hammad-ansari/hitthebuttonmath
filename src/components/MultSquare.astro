@@ -100,10 +100,14 @@ const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   .msq-scroll{max-width:100%;overflow-x:auto}
   .msq{border-collapse:collapse;width:100%;table-layout:fixed;background:var(--card);font-size:clamp(.62rem,2.4vw,.95rem)}
   .msq th,.msq td{border:1px solid var(--line);text-align:center;padding:.28rem .05rem;font-weight:700}
-  .msq thead th,.msq tbody th{background:#efeaff}
+  .msq thead th,.msq tbody th{background:#efeaff;color:#1b1446}
+  @media(prefers-color-scheme:dark){
+    .msq thead th,.msq tbody th{background:#efeaff;color:#1b1446}
+    .msq th.is-hot{background:#3b2a8f;color:#fff}
+  }
   .msq td.is-row,.msq td.is-col{background:#efeaff}
   .msq td.is-hit{background:var(--grape);color:#fff}
-  .msq th.is-hot{background:var(--grape);color:#fff}
+  .msq th.is-hot{background:#3b2a8f;color:#fff}
   .msq.show-squares td[data-square="1"]{outline:2px solid var(--tang);outline-offset:-2px}
   .msq[data-table="2"] tr:nth-child(2) td,
   .msq[data-table="3"] tr:nth-child(3) td,
@@ -120,11 +124,4 @@ const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   .msq.is-hidden td.is-shown,.msq.is-hidden td.is-hit{color:inherit}
   .msq.is-hidden td.is-hit{color:#fff}
   .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  :global(body.msq-print) :global(*){visibility:hidden}
-  :global(body.msq-print) .msq-sheet,:global(body.msq-print) .msq-sheet :global(*){visibility:visible}
-  :global(body.msq-print) .msq-sheet{position:absolute;left:0;top:0;width:100%}
-  :global(body.msq-print) .msq-print-title{display:block}
-  :global(body.msq-print) .msq-controls,:global(body.msq-print) .msq-readout{display:none}
-  :global(body.msq-print) .msq{font-size:11pt}
-  :global(body.msq-blank) .msq td{color:transparent !important}
 </style>

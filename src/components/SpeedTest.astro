@@ -88,7 +88,7 @@
       }
       shownAt = performance.now();
     }
-    function finish() {
+    function finish(early = false) {
       if (!running) return;
       running = false;
       clearInterval(timer);
@@ -111,7 +111,7 @@
         missedEl.innerHTML = '<h3>Facts to practise</h3><p>None wrong in this test.</p>';
       }
       ($('.stest-again') as HTMLButtonElement).hidden = uniq.length === 0;
-      if (!retry && answered > 0) {
+      if (!early && !retry && answered > 0) {
         const prev = readBest();
         const better = !prev || correct > prev.correct || (correct === prev.correct && avg < prev.avg);
         if (better) {
@@ -156,7 +156,7 @@
       ask();
     }
     root.querySelector('.stest-start')!.addEventListener('click', () => go(null));
-    root.querySelector('.stest-stop')!.addEventListener('click', () => { if (running) finish(); });
+    root.querySelector('.stest-stop')!.addEventListener('click', () => { if (running) finish(true); });
     root.querySelector('.stest-new')!.addEventListener('click', () => { end.hidden = true; setup.hidden = false; showBest(); });
     root.querySelector('.stest-again')!.addEventListener('click', () => {
       const uniq = [...new Map(wrong.map((f) => [f.text, f])).values()];
@@ -173,7 +173,7 @@
       if (/^[0-9]$/.test(e.key)) { cur = (cur + e.key).slice(0, 4); typed.dataset.n = cur; typed.textContent = `Your answer: ${cur}`; e.preventDefault(); }
       else if (e.key === 'Backspace') { cur = cur.slice(0, -1); typed.dataset.n = cur; typed.textContent = cur ? `Your answer: ${cur}` : 'Tap or type the answer'; e.preventDefault(); }
       else if (e.key === 'Enter' && cur) { e.preventDefault(); typed.dataset.n = ''; answer(current, +cur); }
-      else if (e.key === 'Escape') finish();
+      else if (e.key === 'Escape') finish(true);
     });
   }
 </script>
@@ -198,7 +198,7 @@
   .stest-status,.stest-typed{margin:.2rem 0;text-align:center;font-weight:700}
   .stest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.5rem}
   @media(min-width:620px){.stest-grid{grid-template-columns:repeat(6,1fr)}}
-  .stest-grid button{border:0;border-radius:14px;background:#fff;color:#1b1446;font:800 1rem var(--head);padding:.7rem .2rem;cursor:pointer}
+  .stest-grid :global(button){border:0;border-radius:14px;background:#fff;color:#1b1446;font:800 1rem var(--head);padding:.7rem .2rem;min-height:44px;cursor:pointer}
   .stest-stop{margin-top:.7rem;background:transparent;color:#fff;border:2px solid #ffffff55;border-radius:999px;padding:.45rem .9rem;cursor:pointer}
   .stest-stats{margin:.4rem 0;padding-left:1.1rem}
   .stest-missed ul{margin:.3rem 0;padding-left:1.1rem}
@@ -213,5 +213,6 @@
     .stest-lengths label{flex:1 1 30%;min-width:0}
     .stest-lengths span{width:100%;padding:.22rem .15rem;text-align:center;align-items:center;box-sizing:border-box}
     .stest-start{padding:.58rem 1rem;font-size:1rem}
+    .stest-grid :global(button){min-height:44px;padding:.55rem .2rem}
   }
 </style>
