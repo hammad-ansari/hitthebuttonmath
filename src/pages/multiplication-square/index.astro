@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import MultSquare from '../../components/MultSquare.astro';
+import Faq from '../../components/Faq.astro';
+import Author from '../../components/Author.astro';
+import Sources from '../../components/Sources.astro';
+import { appSchema, faqSchema } from '../../lib';
+import { SRC } from '../../sources';
+const title = 'Multiplication Square | Hit the Button Math';
+const description = 'An interactive multiplication square from 1 to 12. Highlight a times table, the square numbers, or hide the products, and print a filled or blank grid.';
+const h1 = 'Multiplication square';
+const faq = [
+  { q: 'How do I read a cell?', a: 'The number in a cell is the row header times the column header. The cell in the 7 row and the 8 column is 56, because 7 × 8 = 56. The cell in the 8 row and the 7 column is the same product.' },
+  { q: 'What are the square numbers on the grid?', a: 'They sit on the diagonal, where the row and the column are the same number: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121 and 144. Tick Show square numbers to outline them.' },
+  { q: 'Can I print a blank grid?', a: 'Yes. Print blank grid hides the products on the printed page and leaves the headers. Print filled grid keeps the products. The numbers are calculated as row times column. They are not typed in by hand.' },
+  { q: 'Which year group is a 12 by 12 square for?', a: 'In the national curriculum for England, children are expected to recall multiplication and division facts up to 12 × 12 by the end of Year 4. Younger children can still use the rows for 2, 5 and 10, which are Year 2, and 3, 4 and 8, which are Year 3.' },
+];
+---
+<Base title={title} description={description} crumbs={[{ name: 'Multiplication square', path: '/multiplication-square/' }]} schema={[appSchema(h1, '/multiplication-square/', description), faqSchema(faq)]}>
+  <div class="play-stack">
+    <div class="hero-band play-hero">
+      <div class="play-head wrap">
+        <h1><span class="grad-text">{h1}</span></h1>
+        <p class="fold-lead">A 12 by 12 times tables grid. Tap a cell to see the product.</p>
+      </div>
+      <div class="play-intro wrap">
+        <div class="answer"><p><strong>Every product from 1 × 1 to 12 × 12 is in the grid below.</strong> The row and the column tell you which multiplication it is. People also call this a times tables grid.</p></div>
+      </div>
+    </div>
+    <div class="play-game wrap">
+      <MultSquare />
+    </div>
+    <div class="play-rest wrap">
+      <div class="prose">
+        <h2>How to read it</h2>
+        <p>The headers along the top and down the side are 1 to 12. Choose a row and a column. Where they meet is the product. Hover or tap and that row, that column and the product are highlighted, and a line under the grid spells it out, for example 6 × 9 = 54.</p>
+        <p>Highlight a table colours one whole row. The 4 times table is the row that starts with 4: 4, 8, 12, 16 and so on up to 48. The same products appear down the column headed 4, because 4 × 7 and 7 × 4 are equal. That symmetry is the whole point of a square rather than a list.</p>
+
+        <h2>Patterns worth noticing</h2>
+        <ul>
+          <li><strong>The diagonal is the square numbers.</strong> 1×1, 2×2, 3×3… up to 12×12. Those are 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121 and 144. There is a separate <a href="/square-numbers/">square numbers</a> page if you want to practise them on their own.</li>
+          <li><strong>The grid is a mirror.</strong> Fold along the diagonal and each product lands on its partner. Children who know 3 × 8 = 24 already know the cell for 8 × 3.</li>
+          <li><strong>Even rows stay even.</strong> The 2, 4, 6, 8, 10 and 12 rows are all even numbers. The 5 row ends in 5 or 0. The 10 row ends in 0. In the 9 row, up to 9 × 10, the digits add to 9: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90. That stops being a single-digit sum at 9 × 11 = 99.</li>
+          <li><strong>A row is a count.</strong> Each step to the right adds the row number again. In the 7 row the jumps are +7 every time: 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84.</li>
+        </ul>
+
+        <h2>Ways to practise with it</h2>
+        <ul>
+          <li>Tick Hide answers. Tap a cell only when you have said the product aloud. The cell shows the number. The readout repeats the multiplication.</li>
+          <li>Highlight one table and read the row, then hide the answers and do the same row from memory.</li>
+          <li>Ask for the partner cell. If you found 6 × 8, find 8 × 6 without looking at the first one.</li>
+          <li>Print a blank grid for homework that is just the headers. The child fills products. Print a filled grid if they need a chart beside them while they use the <a href="/times-tables-speed-test/">speed test</a>.</li>
+        </ul>
+        <p>The printed numbers are the same products as the screen: each cell is its row times its column. A blank print hides those products. It does not invent a different grid.</p>
+
+        <h2>Year groups in England</h2>
+        <p>The <a href={SRC.nc.u} rel="noopener" target="_blank">national curriculum</a> builds the tables up rather than starting at 12. By the end of Year 2, children work with the 2, 5 and 10 tables. Year 3 adds 3, 4 and 8. By the end of Year 4 they are expected to recall multiplication and division facts up to 12 × 12. A full 12 by 12 square is a Year 4 chart. A younger child can ignore the later rows and still use the grid.</p>
+        <p>The Year 4 Multiplication Tables Check uses questions up to 12 × 12. It is 25 questions with 6 seconds each, and it has no pass mark. This square is for seeing the facts, not for sitting that check. Timed practice is on the <a href="/multiplication-tables-check/">check practice page</a> and the <a href="/times-tables-speed-test/">speed test</a>.</p>
+
+        <Author updated="2026-12-14" />
+        <Faq items={faq} />
+        <Sources keys={['nc','mtcParents']} />
+      </div>
+    </div>
+  </div>
+</Base>

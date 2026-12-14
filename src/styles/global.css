@@ -172,6 +172,17 @@ article.prose h1{margin-top:1rem}
 .prose .table-scroll table,.table-scroll table{max-width:none;margin:0}
 @media print{
   .site-header,.site-footer,.crumbs,.menu-btn,.author-box,.sources,.faq,Related,.console,.hero-band,.skip,.related,#main > .wrap > .prose > h1, .answer,.cookie-bar{display:none!important}
+  body.msq-print{background:#fff!important;color:#000!important}
+  body.msq-print,body.msq-print .page-frame,body.msq-print .play-stack{height:auto!important;min-height:0!important;overflow:visible!important}
+  body.msq-print .play-head,body.msq-print .play-intro,body.msq-print .play-rest,body.msq-print .msq-controls,body.msq-print .msq-readout,body.msq-print .site-header,body.msq-print .site-footer,body.msq-print .cookie-bar,body.msq-print .crumbs,body.msq-print .skip{display:none!important}
+  body.msq-print .msq-print-title{display:block!important;color:#000!important;font:700 14pt sans-serif;margin:0 0 6mm}
+  body.msq-print .msq-sheet{position:static;width:100%}
+  body.msq-print .msq-scroll{overflow:visible}
+  body.msq-print .msq{width:100%;font-size:9pt;background:#fff!important;border-collapse:collapse;page-break-inside:avoid;break-inside:avoid}
+  body.msq-print .msq th,body.msq-print .msq td{background:#fff!important;color:#000!important;border:1px solid #000!important;outline:none!important;box-shadow:none!important;padding:1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.msq-blank .msq td{color:transparent!important}
+  body.msq-print{page:multsquare}
+  @page multsquare{size:A4;margin:12mm}
   html,body,.page-frame{height:auto!important;overflow:visible!important}
   body{background:#fff;color:#000}
   .print-sheet{break-inside:avoid;border:1px solid #333;margin:0 0 1.5cm;padding:1cm}

@@ -8,7 +8,8 @@ export default defineConfig({
   integrations: [sitemap({
     filter: (p) => !p.includes('404'),
     serialize(item) {
-      item.lastmod = LASTMOD;
+      const updated = ['/times-tables-speed-test/', '/multiplication-square/'];
+      item.lastmod = updated.some((p) => item.url.includes(p)) ? new Date('2026-12-14T12:00:00.000Z') : LASTMOD;
       return item;
     },
   })],
@@ -22,5 +23,7 @@ export default defineConfig({
     '/blog/number-bonds-explained/': '/number-bonds/',
     '/football/': '/sports/',
     '/basketball/': '/sports/',
+    '/times-tables-grid/': '/multiplication-square/',
+    '/multiplication-grid/': '/multiplication-square/',
   },
 });
