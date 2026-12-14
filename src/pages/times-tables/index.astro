@@ -16,11 +16,12 @@ const faq = [
 <SkillPage title="Hit the Button Times Tables: 2 to 12 and Division Game"
   description="Free Hit the Button times tables game for every table from 2 to 12, plus division and square numbers, with charts and memory tricks for the hardest facts."
   h1="Hit the Button times tables" path="/times-tables/" crumb="Times tables" mode="tables" option="mixed"
-  answer="<strong>Pick any times table from 2 to 12, or mix them, and hit the right answers before time runs out.</strong> Below you'll find a chart and a memory trick for every table, plus division facts and square numbers."
+  lead="Choose a table or Mixed, then press Start."
+  answer="<strong>Pick any times table from 2 to 12, or mix them, and hit the right answers before time runs out.</strong> Below you'll find a chart and a memory trick for every table. Division facts and square numbers have their own practice pages."
   gameHeading="Play times tables" faq={faq}>
   <nav aria-label="Jump to a table">
     <h2>Jump to a table</h2>
-    <ul class="pills">{Object.keys(TABLES).map((n) => <li><a href={`#${n}-times-table`}>{n}×</a></li>)}<li><a href="#division">÷ Division</a></li><li><a href="#square-numbers">x² Squares</a></li></ul>
+    <ul class="pills">{Object.keys(TABLES).map((n) => <li><a href={`#${n}-times-table`}>{n}×</a></li>)}<li><a href="/division-facts/">÷ Division</a></li><li><a href="/square-numbers/">x² Squares</a></li></ul>
   </nav>
   <h2>A sensible order to learn them</h2>
   <p>Start with the tables that have obvious patterns (10, 2 and 5), then 4 and 8 (doubling), 3 and 6, then 9, 11 and 12. Leave the 7 times table until last. By then almost every fact in it is already known from another table. Stick to one table until the score stops rising, then add it to Mixed. Use 90 seconds while learning and 30 once facts feel secure.</p>
@@ -53,17 +54,14 @@ const faq = [
 
   <section id="division" class="table-sec">
     <h2>Division facts</h2>
-    <p><strong>Division facts are times tables in reverse.</strong> Every multiplication fact gives you three more: from 4 × 9 = 36 you also get 9 × 4 = 36, 36 ÷ 4 = 9 and 36 ÷ 9 = 4. Teachers call this a fact family.</p>
-    <p>Practise division for a table once its multiplication is fairly secure. For 56 ÷ 8, ask "8 times what makes 56?". If division feels slow, go back to the multiplication for a round or two. This game uses exact division only. Remainders come later and use the same facts: 38 ÷ 6 is 6 remainder 2 because 6 × 6 = 36.</p>
-    <p class="sec-actions"><button type="button" class="btn" data-practise="division:mixed">Practise mixed division</button></p>
+    <p><strong>Division facts are times tables in reverse.</strong> From 4 × 9 = 36 you also get 36 ÷ 4 = 9 and 36 ÷ 9 = 4. The full chart, fact families and a division game are on the <a href="/division-facts/">division facts page</a>.</p>
+    <p class="sec-actions"><a class="btn" href="/division-facts/">Practise division facts</a></p>
   </section>
 
   <section id="square-numbers" class="table-sec">
     <h2>Square numbers</h2>
-    <p><strong>A square number is a number multiplied by itself</strong>, written with a small 2: 6² = 6 × 6 = 36. That many counters can be arranged into a perfect square. Square numbers are introduced in Year 5.</p>
-    <ol class="facts">{facts.map((n) => <li><span class="q">{n}²</span><span class="a">{n * n}</span></li>)}</ol>
-    <p>The gaps between squares are the odd numbers: 1, then +3 = 4, +5 = 9, +7 = 16. Forgotten 8²? Add 15 to 49 and you get 64. The ones children forget most are 7² = 49, 8² = 64 and 12² = 144.</p>
-    <p class="sec-actions"><button type="button" class="btn" data-practise="squares">Practise square numbers</button></p>
+    <p><strong>A square number is a number multiplied by itself</strong>, such as 6² = 36. They are in the Year 5 programme of study. The list from 1² to 12², the odd-number pattern and a squares game are on the <a href="/square-numbers/">square numbers page</a>.</p>
+    <p class="sec-actions"><a class="btn" href="/square-numbers/">Practise square numbers</a></p>
   </section>
   <p>More ideas: <a href="/blog/times-tables-tips/">how to learn times tables fast</a> and our <a href="/blog/year-4-multiplication-check-practice/">Year 4 MTC guide</a>.</p>
   <Sources keys={['nc','guidance','mtcFramework','mtcParents']} />

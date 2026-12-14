@@ -1,15 +1,15 @@
 ---
 import { ICONS } from '../icons';
-interface Props { mode?: string; option?: string; theme?: 'classic' | 'football' | 'basketball'; heading?: string; themeSwitch?: boolean }
-const { mode = 'tables', option = 'mixed', theme = 'classic', heading = 'Play now', themeSwitch = false } = Astro.props;
+interface Props { mode?: string; option?: string; theme?: 'classic' | 'football' | 'basketball'; heading?: string; themeSwitch?: boolean; round?: string; lockMode?: boolean }
+const { mode = 'tables', option = 'mixed', theme = 'classic', heading = 'Play now', themeSwitch = false, round, lockMode = false } = Astro.props;
 const modes = [
   ['tables', 'Times tables', '2 to 12', '#6d3df5', '7×8 · Year 4'], ['bonds', 'Number bonds', '10, 20, 100', '#ff3d8b', '6+?=10 · Rec–Y2'], ['doubles', 'Doubles', 'up to 20', '#0fae88', 'double 8 · Y1–2'],
   ['halves', 'Halves', 'up to 40', '#2f7fff', 'half of 18 · Y1–2'], ['division', 'Division', '2 to 12', '#ff7a1a', '56÷8 · Year 4'], ['squares', 'Squares', '1² to 12²', '#c026d3', '7² · Year 5'],
 ];
 const tables = ['mixed', 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-const defTime = theme === 'classic' ? '60' : '90';
+const defTime = round || (theme === 'classic' ? '60' : '90');
 ---
-<section class={`console theme-${theme}`} data-mode={mode} data-theme={theme} aria-labelledby="game-h">
+<section class={`console theme-${theme}${lockMode ? ' is-locked' : ''}`} data-mode={mode} data-theme={theme} aria-labelledby="game-h">
   <div class="c-top">
     <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
     <h2 id="game-h">{heading}</h2>
@@ -130,6 +130,48 @@ fieldset{border:0;padding:0;margin:0}legend{font:600 1rem var(--head);margin-bot
 .g-start{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;background:#ffd43b;color:#1b1446;font:800 1.1rem var(--head);padding:.85rem 1.4rem;border-radius:999px;box-shadow:0 5px 0 #b97800}
 .g-start:hover{transform:translateY(-2px)}.g-start:active{transform:translateY(2px);box-shadow:0 2px 0 #b97800}
 .g-start svg{width:18px;height:18px}
+.console.is-locked .g-setup > fieldset:first-of-type{display:none}
+@media(max-width:799px){
+  .console,.g-setup,.modes,.mode,.g-row,.g-opt,.times,.theme-switch,fieldset{min-width:0;max-width:100%}
+  .console{padding:.5rem .6rem .4rem;margin:.1rem 0 .4rem;border-radius:20px;box-shadow:0 6px 0 #29107d}
+  .c-top{margin-bottom:.3rem;gap:.4rem}
+  .c-top h2{font-size:1.02rem}
+  .lights{gap:4px}.lights i{width:8px;height:8px}
+  .best-badge{font-size:.72rem;padding:.18rem .5rem}
+  .best-badge svg{width:14px;height:14px}
+  legend{font-size:.82rem;margin-bottom:.25rem}
+  .g-setup > fieldset:first-of-type > legend{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .modes{grid-template-columns:repeat(3,1fr);gap:.3rem}
+  .mode-in{padding:.32rem .15rem .28rem;border-radius:12px;gap:0}
+  .m-ico{width:26px;height:26px;border-radius:8px;margin-bottom:0}
+  .m-ico :global(svg){width:15px;height:15px}
+  .m-name{font-size:.72rem}
+  .m-sub,.m-ex{display:none}
+  .g-row{margin:.4rem 0 .2rem;gap:.35rem}
+  .g-opt{font-size:.78rem}
+  .g-opt select{padding:.32rem .5rem;min-width:0;font-size:.85rem}
+  .times{gap:.22rem;flex-wrap:wrap;overflow:visible}
+  .times legend{margin-bottom:.2rem}
+  .times label{flex:1 1 0;min-width:0}
+  .times label span{width:100%;padding:.22rem .15rem;border-radius:10px;white-space:normal;align-items:center;text-align:center;box-sizing:border-box}
+  .theme-switch{margin:.2rem 0 .05rem;gap:.25rem}
+  .theme-switch legend{margin-bottom:.15rem}
+  .theme-switch label span{padding:.22rem .5rem}
+  .times label span b{font-size:.78rem}
+  .g-mode-note{margin:0 0 .2rem;font-size:.78rem}
+  .start-row{margin-top:.1rem;gap:.5rem}
+  .g-start{padding:.58rem 1rem;font-size:1rem}
+}
+@media(max-width:360px){
+  .times{flex-wrap:nowrap}
+  .times label span,.times label span b{font-size:.62rem;line-height:1.05}
+  .times label span{padding:.16rem .04rem}
+  .theme-switch{margin:.1rem 0 0}
+  .theme-switch label span{padding:.1rem .28rem;font-size:.66rem}
+  .mode-in{padding:.2rem .06rem .16rem}
+  .m-ico{width:22px;height:22px}
+  .m-name{font-size:.64rem}
+}
 .g-best{margin:0;font-weight:700;opacity:.9}
 .hud{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;margin-bottom:.8rem}
 .ring{position:relative;width:74px;height:74px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.r-bg{fill:none;stroke:#ffffff28;stroke-width:7}.r-fg{fill:none;stroke:#3ef0b5;stroke-width:7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset .3s linear}.ring.low .r-fg{stroke:#ff5f7e}.ring.practice .r-fg{stroke:#ffd43b}.g-time{position:absolute;inset:0;display:grid;place-items:center;font:800 1.15rem var(--head);transform:none}
